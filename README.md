@@ -139,11 +139,11 @@ h = HtmlTestRunner.HTMLTestRunner(
 
 ### Console Output
 
-![Console output](docs/console_output.png)
+![Console output](https://raw.githubusercontent.com/LpCodes/HtmlTestRunner-master/main/docs/console_output.png)
 
 ### Test Result HTML Report
 
-![Test Results](docs/test_results.gif)
+![Test Results](https://raw.githubusercontent.com/LpCodes/HtmlTestRunner-master/main/docs/test_results.gif)
 
 ---
 

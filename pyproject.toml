@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "html-testrunner-py3"
-version = "1.0.0"
+version = "1.0.1"
 description = "A unittest test runner that saves test results in human-readable HTML files"
 readme = "README.md"
 license = "MIT"
