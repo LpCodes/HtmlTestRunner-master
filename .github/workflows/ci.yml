@@ -10,9 +10,10 @@ jobs:
   build:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
 
@@ -24,8 +25,11 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install jinja2 pytest
-          pip install -e .
+          pip install jinja2 build twine
+
+      - name: Install package
+        run: |
+          pip install .
 
       - name: Run tests
         run: |
@@ -33,5 +37,4 @@ jobs:
 
       - name: Build package
         run: |
-          pip install build
           python -m build
