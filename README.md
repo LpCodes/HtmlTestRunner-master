@@ -5,39 +5,43 @@
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/html-testrunner-py3.svg)](https://pypi.org/project/html-testrunner-py3/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-HtmlTest runner is a unittest test runner that saves test results in human-readable HTML files.
+HtmlTest runner is a **unittest** test runner that saves test results in human-readable **HTML** files.
 
-This Package was inspired by ``unittest-xml-reporting`` and ``HtmlTestRunner by tungwaiyip``.
+This Package was inspired by [`unittest-xml-reporting`](https://pypi.org/project/unittest-xml-reporting/) and [`HtmlTestRunner` by tungwaiyip](https://github.com/tungwaiyip/HTMLTestRunner).
 
-This version is updated for Python 3 (3.8+) and published as a new package on PyPI.
+> **Python 3 ready.** This version is updated for Python 3 (3.8+) and published as a new package on PyPI.
 
-**Fork chain:** [HtmlTestRunner by tungwaiyip](https://github.com/tungwaiyip/HTMLTestRunner) → [HtmlTestRunner==1.2.1 by Ordanis Sanchez Suero](https://github.com/oldani/HtmlTestRunner) → [html-testrunner-py3 by LpCodes](https://github.com/LpCodes/HtmlTestRunner-py3)
+---
 
-## Table of Content
+## 🔗 Fork Chain
 
-- [Installation](#installation)
-- [Usage](#usage)
-- [Console Output](#console-output)
-- [Test Results](#test-result)
-- [Custom Templates](#custom-templates)
-- [Contributing](#contributing)
-- [Credits](#credits)
-- [License](#license)
+[HtmlTestRunner by tungwaiyip](https://github.com/tungwaiyip/HTMLTestRunner)
+→ [HtmlTestRunner==1.2.1 by Ordanis Sanchez Suero](https://github.com/oldani/HtmlTestRunner)
+→ **[html-testrunner-py3 by LpCodes](https://github.com/LpCodes/HtmlTestRunner-master)**
 
-## Installation
+---
 
-To install HtmlTestRunner-py3, run this command in your terminal:
+## 📦 Installation
 
-```batch
-$ pip install html-testrunner-py3
+Install from PyPI:
+
+```bash
+pip install html-testrunner-py3
 ```
 
-This is the preferred method to install HtmlTestRunner-py3, as it will always install the most recent stable release.
-If you don't have [pip](https://pip.pypa.io) installed, this [Python installation guide](http://docs.python-guide.org/en/latest/starting/installation/) can guide you through the process.
+Or install from source:
 
-## Usage:
+```bash
+git clone https://github.com/LpCodes/HtmlTestRunner-master.git
+cd HtmlTestRunner-master
+pip install -e .
+```
 
-### With unittest.main()
+---
+
+## 🚀 Usage
+
+### With `unittest.main()`
 
 ```python
 import HtmlTestRunner
@@ -83,12 +87,12 @@ if __name__ == '__main__':
     )
 ```
 
-Just import `HtmlTestRunner` from package, then pass it to `unittest.main` with the `testRunner` keyword.
-Tests will be saved under a `reports/` directory by default (the `output` kwarg controls this.).
+Just import `HtmlTestRunner`, then pass it to `unittest.main` with the `testRunner` keyword.  
+Tests will be saved under a `reports/` directory by default (the `output` kwarg controls this).
+
+---
 
 ### With Test Suites
-
-`HtmlTestRunner-py3` can also be used with `test suites`; just create a runner instance and call the run method with your suite. Here an example:
 
 ```python
 from unittest import TestLoader, TestSuite
@@ -102,71 +106,68 @@ example2_tests = TestLoader().loadTestsFromTestCase(Example2Test)
 suite = TestSuite([example_tests, example2_tests])
 
 runner = HTMLTestRunner(output='example_suite')
-
 runner.run(suite)
 ```
 
-### Combining Reports into a Single Report
+---
 
-By default, separate reports will be produced for each `TestCase`.
-The `combine_reports` boolean kwarg can be used to tell `HTMLTestRunner` to instead produce a single report:
+### Combine Reports into a Single File
 
- ```python
+By default, separate reports are produced for each `TestCase`. Use `combine_reports=True` to produce one combined report:
+
+```python
 import HtmlTestRunner
 h = HtmlTestRunner.HTMLTestRunner(combine_reports=True).run(suite)
 ```
 
-### Setting a filename
+---
 
-By default the name of the HTML file(s) produced will be created by joining the names of each test case together.
-The `report_name` kwarg can be used to specify a custom filename.
-For example, the following will produce a report file called "MyReport.html":
+### Set a Custom Report Filename
 
 ```python
 import HtmlTestRunner
-h = HtmlTestRunner.HTMLTestRunner(combine_reports=True, report_name="MyReport", add_timestamp=False).run(suite)
+h = HtmlTestRunner.HTMLTestRunner(
+    combine_reports=True,
+    report_name="MyReport",
+    add_timestamp=False
+).run(suite)
 ```
 
-## Console output:
+---
+
+## 📊 Screenshots
+
+### Console Output
 
 ![Console output](docs/console_output.png)
 
-This is an example of the console output expected when using `HTMLTestRunner`.
-
-## Test Result:
+### Test Result HTML Report
 
 ![Test Results](docs/test_results.gif)
 
-This is a sample of the results from the template that came by default with the runner.
+---
 
-## Custom Templates:
+## 🎨 Custom Templates
 
-If you want to use your own template you can pass the absolute path when instantiating the `HTMLTestRunner` class using the `template` kwarg:
+Pass your own template path using the `template` kwarg:
 
- ```python
+```python
 import HtmlTestRunner
 h = HtmlTestRunner.HTMLTestRunner(template='path/to/template')
 ```
 
-Your template must use `jinja2` syntax, since this is the engine we use.
+Your template must use `jinja2` syntax.
 
-When using any template, the following variables will be available by default for use by `jinja2`:
+### Available Template Variables
 
-- `title`: This is the report title - by default this is "Unittests Results" but can be changed using the `report_title` kwarg
-- `headers`: This is a dict with 2 items:
-    - `start_time`: A `datetime` object representing when the test was run
-    - `status`: A dict of of the same form as the sub-dicts described below for `summaries` but for all tests combined
-- `all_results`: A dict - keys are the names of each test case and values are lists containing test result objects (see the source code or the template for what information these provide)
-- `summaries`: A dict - keys are the names of each test case and values are dicts containing:
-    - `total`: The total number of tests
-    - `success`: The number of passed tests
-    - `failure`: The number of failed tests
-    - `error`: The number of errored tests
-    - `skip`: The number of skipped tests
-    - `duration`: A string showing how long all these tests took to run in either seconds or milliseconds
+| Variable | Description |
+|----------|-------------|
+| `title` | Report title (default: `"Unittests Results"`, changeable via `report_title`) |
+| `headers` | Dict with `start_time` and `status` for all tests combined |
+| `all_results` | Dict of test case names → lists of test result objects |
+| `summaries` | Dict of test case names → dicts with `total`, `success`, `failure`, `error`, `skip`, `duration` |
 
-Furthermore, you can provide any number of further variables to access from the template using the `template_args` kwarg.
-For example, if you wanted to have the name of the logged in user available to insert into reports that could be achieved as follows:
+Pass additional variables via `template_args`:
 
 ```python
 import getpass
@@ -175,32 +176,37 @@ import HtmlTestRunner
 template_args = {
     "user": getpass.getuser()
 }
-h = HtmlTestRunner.HTMLTestRunner(template='path/to/template', template_args=template_args)
+h = HtmlTestRunner.HTMLTestRunner(
+    template='path/to/template',
+    template_args=template_args
+)
 ```
 
-Now the user name can be accessed from a template using `jinja2` syntax: `{{ user }}`.
+Access them in your template with Jinja2 syntax: `{{ user }}`.
 
-Click [here](docs/example_template.html) for a template example, this is the default one shipped with the package.
+See [the default template example](docs/example_template.html).
 
-## Contributing
+---
 
-Contributions are welcome, and they are greatly appreciated! Every little bit helps, and credit will always be given.
+## 🤝 Contributing
 
-For more info please click [here](./CONTRIBUTING.md)
+Contributions are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 
-## Credits
+---
 
-This package was created with Cookiecutter and the `audreyr/cookiecutter-pypackage` project template.
+## 🙏 Credits
 
 - [Cookiecutter](https://github.com/audreyr/cookiecutter)
 - [audreyr/cookiecutter-pypackage](https://github.com/audreyr/cookiecutter-pypackage)
-- Original project: [HtmlTestRunner](https://github.com/tungwaiyip/HTMLTestRunner) by tungwaiyip
-- Python 3 fork: [HtmlTestRunner==1.2.1](https://github.com/oldani/HtmlTestRunner) by Ordanis Sanchez Suero
-- Maintained by: [LpCodes](https://github.com/LpCodes)
+- Original project: [HtmlTestRunner](https://github.com/tungwaiyip/HTMLTestRunner) by **tungwaiyip**
+- Python 3 fork: [HtmlTestRunner==1.2.1](https://github.com/oldani/HtmlTestRunner) by **Ordanis Sanchez Suero**
+- Maintained by: **[LpCodes](https://github.com/LpCodes)**
 
-## License
+---
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## 📄 License
 
-Copyright (c) 2017, Ordanis Sanchez Suero
-Copyright (c) 2026, LpCodes (Python 3 modernization)
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2017, **Ordanis Sanchez Suero**  
+Copyright (c) 2026, **LpCodes** (Python 3 modernization)

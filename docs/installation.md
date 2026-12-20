@@ -17,13 +17,13 @@ you through the process.
 
 # From sources
 
-The sources for HtmlTestRunner-py3 can be downloaded from the [Github repo](https://github.com/LpCodes/HtmlTestRunner-py3).
+The sources for HtmlTestRunner-py3 can be downloaded from the [Github repo](https://github.com/LpCodes/HtmlTestRunner-master).
 
 You can either clone the public repository:
 
 ```batch
 
-    $ git clone git://github.com/LpCodes/HtmlTestRunner-py3
+    $ git clone https://github.com/LpCodes/HtmlTestRunner-master
 ```
 
 Once you have a copy of the source, you can install it with:
